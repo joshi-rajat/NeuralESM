@@ -10,7 +10,7 @@ Our goal is a **GPU-native, differentiable and formally verified Earth system mo
 
 **Why open source?** Researchers should be able to follow a result from the equations and learned components through the GPU code to the tests and proofs. With those pieces available, independent teams can reproduce experiments, challenge assumptions and improve the model together.
 
-We are starting with the ocean. This independent project translates algorithms from [NOAA-GFDL MOM6](https://github.com/NOAA-GFDL/MOM6) into CUDA C++. We are preparing an open-source release in stages. This preview includes a working vertical reconstruction example and numerical tests. The global ocean experiment below used a separate development build. Higher-resolution simulations, online training and formal verification are research goals.
+We are starting with the ocean. This independent project translates algorithms from [NOAA-GFDL MOM6](https://github.com/NOAA-GFDL/MOM6) into CUDA C++. We are preparing an open-source release in stages. This preview includes a working vertical reconstruction example and numerical tests. The global ocean experiment below used a separate development build. Our ongoing research focuses on higher-resolution simulations, online training and formal verification.
 
 ## Run a vertical reconstruction test
 
