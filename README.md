@@ -10,9 +10,9 @@ Our goal is a **GPU-native, differentiable and formally verified Earth system mo
 
 In the ocean mixing example, we could use formal verification to prove that the heat one layer loses through mixing equals the heat other layers gain, within a known rounding error. But even a model that conserves heat can move it too quickly or too slowly. That’s why we also compare simulated temperatures with measurements at different depths over time. Those observations help us judge whether the model captures how quickly heat spreads through the ocean.
 
-**Why open source?** Researchers should be able to follow a result from the equations and learned components through the GPU code to the tests and proofs. With those pieces available, independent teams can reproduce experiments, challenge assumptions and improve the model together.
+**Why open source?** If two models give different forecasts, researchers need a way to find out why. Sharing the code, model settings and tests lets other teams rerun an experiment, change one assumption at a time and see how it affects the result. They can then share what they learn and contribute improvements that everyone can test.
 
-We are starting with the ocean. This independent project translates algorithms from [NOAA-GFDL MOM6](https://github.com/NOAA-GFDL/MOM6) into CUDA C++. We are preparing an open-source release in stages. This preview includes a working vertical reconstruction example and numerical tests. The global ocean experiment below used a separate development build. Our ongoing research focuses on higher-resolution simulations, online training and formal verification.
+Here we are starting with the ocean. This independent project translates algorithms from [NOAA-GFDL MOM6](https://github.com/NOAA-GFDL/MOM6) into CUDA C++. We are preparing an open-source release in stages. This preview includes a working vertical reconstruction example and numerical tests. The global ocean experiment below used a separate development build. Our ongoing research focuses on higher-resolution simulations, online training and formal verification.
 
 ## Run a vertical reconstruction test
 
