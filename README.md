@@ -10,8 +10,6 @@ Our goal is a **GPU-native, differentiable and formally verified Earth system mo
 
 In the ocean mixing example, we could use formal verification to prove that the heat one layer loses through mixing equals the heat other layers gain, within a known rounding error. But even a model that conserves heat can move it too quickly or too slowly. That’s why we also compare simulated temperatures with measurements at different depths over time. Those observations help us judge whether the model captures how quickly heat spreads through the ocean.
 
-**Why open source?** If two models give different forecasts, researchers need a way to find out why. Sharing the code, model settings and tests lets other teams rerun an experiment, change one assumption at a time and see how it affects the result. They can then share what they learn and contribute improvements that everyone can test.
-
 Here we are starting with the ocean. This independent project translates algorithms from [NOAA-GFDL MOM6](https://github.com/NOAA-GFDL/MOM6) into CUDA C++. We are preparing an open-source release in stages. This preview includes a working vertical reconstruction example and numerical tests. The global ocean experiment below used a separate development build. Our ongoing research focuses on higher-resolution simulations, online training and formal verification.
 
 ## Run a vertical reconstruction test
@@ -46,7 +44,9 @@ This run gives us a starting point for testing how well the GPU solver conserves
 
 ## Research vision
 
-Our aim is to build an open-source, GPU-native Earth system model for weather forecasting, subseasonal prediction and long-term climate projections.
+Our aim is to build an open-source, GPU-native Earth system model for weather forecasting, sub-seasonal prediction and long-term climate projections.
+
+The challenge is to build a model that can learn from observations while respecting the laws of physics across all these timescales. The five goals below describe how we plan to get there, from running individual components on GPUs to studying how they interact in a coupled global simulation.
 
 1. **Run the global Earth system model on GPUs.** Develop a common computational framework for the atmosphere, ocean, sea ice and land. Our first milestone is a CUDA C++ implementation of MOM6.
 2. **Validate the model against observations and benchmark it against state-of-the-art Earth system models.** Evaluate how well it predicts extreme weather and seasonal rainfall, represents exchanges of heat and water, and reproduces long-term climate variability.
