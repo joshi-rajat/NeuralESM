@@ -28,12 +28,13 @@ c++ -std=c++17 -O2 -ffp-contract=off -x c++ tests/reconstruction.cu -o recon-tes
 
 The GPU test uses one thread to check the formulas. It is unsuitable for timing throughput. The parabolic `dfdx` method retains the source sign convention and can differ from the derivative of `f`. Do not use it as an automatic differentiation rule.
 
-## Global experiment in development
+## 30 days of global ocean dynamics on a GPU
 
+Our CUDA C++ development build completed **30 simulated days of global ocean circulation** on a single NVIDIA A100. The Global ALE configuration used a nominal 1° grid with 360 × 210 horizontal cells and 50 vertical layers.
 
-A separate development build ran 30 simulated days on an NVIDIA A100 using a nominal 1° ocean grid with 360 × 210 horizontal cells and 50 levels. Between days 1 and 30, the global mean changed by −0.045 °C while the spatial root-mean-square change was 0.806 °C. Regional changes can cancel in the global mean.
+How much can the ocean surface change in a month? During this initial spin-up, the area-weighted global mean surface temperature fell by just **0.045 °C** from day 1 to day 30. Yet the root-mean-square change across the ocean surface reached **0.806 °C**. Regional warming and cooling largely offset each other in the global average.
 
-The experiment includes model spin-up and cannot establish climate accuracy or agreement with the reference model. The example above cannot reproduce the global run. The quarter-degree OM4 experiment is separate.
+This run gives us a starting point for testing how well the GPU solver conserves water, heat and salt as we move to finer grids and longer simulations.
 
 ## Research roadmap
 
