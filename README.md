@@ -1,4 +1,4 @@
-# Neural MOM6
+# NeuralESM
 
 **How can we run a global Earth system model entirely on GPUs, from weather forecasts to long-term climate projections, while keeping every numerical decision open to inspection?**
 

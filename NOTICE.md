@@ -1,6 +1,6 @@
 # Source attribution
 
-Neural MOM6 is an independent research project. No NOAA or GFDL endorsement is implied.
+NeuralESM is an independent research project. No NOAA or GFDL endorsement is implied.
 
 The CUDA C++ column code adapts algorithms in the [MOM6 ALE directory](https://github.com/NOAA-GFDL/MOM6/tree/d68539668b7014bc284a1d1a14c4c415a84c79ce/src/ALE) from the NOAA-GFDL MOM6 project and its contributors, under the Apache License 2.0.
 
