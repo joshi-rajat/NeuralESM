@@ -6,7 +6,9 @@ The heat stored in the upper ocean can fuel a hurricane over a few days. Over de
 
 One place AI can help is in estimating the effects of processes that happen on scales too small for a global model to capture directly. Take ocean mixing, for example. A model might get the surface temperature right today and still send too much heat into deeper water. If that keeps happening, it can change how much warming the model projects decades from now.
 
-Our goal is a **GPU-native, differentiable and formally verified Earth system model**. Differentiability would let us measure how changes in any part of the Earth system model affect its predictions and use that information to train neural components as the simulation runs. Formal verification would let us prove specific properties of the computation, such as whether heat lost by one layer reaches its neighbors after accounting for external sources and rounding. Comparing predictions with observations answers a different question. We need both.
+Our goal is a **GPU-native, differentiable and formally verified Earth system model**. Differentiability would let us measure how changes in any part of the Earth system model affect its predictions and use that information to train neural components as the simulation runs.
+
+In the ocean mixing example, we could use formal verification to prove that the heat one layer loses through mixing equals the heat other layers gain, within a known rounding error. But even a model that conserves heat can move it too quickly or too slowly. That’s why we also compare simulated temperatures with measurements at different depths over time. Those observations help us judge whether the model captures how quickly heat spreads through the ocean.
 
 **Why open source?** Researchers should be able to follow a result from the equations and learned components through the GPU code to the tests and proofs. With those pieces available, independent teams can reproduce experiments, challenge assumptions and improve the model together.
 
