@@ -42,12 +42,14 @@ How much can the ocean surface change in a month? During this initial spin-up, t
 
 This run gives us a starting point for testing how well the GPU solver conserves water, heat and salt as we move to finer grids and longer simulations.
 
-## Research roadmap
+## Research vision
 
-1. **Run global Earth system models on GPUs for weather and climate applications.** We start with the ocean because it stores and redistributes heat. Upper-ocean conditions can influence weather weeks ahead, making them important for subseasonal forecasts. Over decades, ocean heat uptake shapes how quickly the climate warms.
-2. **Validate simulations against observations and benchmark them against state-of-the-art ocean and Earth system models.** First, compare GPU results with the original Fortran MOM6 under identical forcing. As we couple the ocean to the atmosphere, land and sea ice, compare subseasonal forecast skill, ocean heat uptake and long-term climate variability across models and observations.
-3. **Make the ocean model differentiable.** Compute and test gradients through the solver and use them to train neural parameterizations online as the simulation evolves.
-4. **Develop formal proofs for the ocean model.** Use Lean 4 to prove how individual numerical updates combine to conserve water, heat and salt across a full model timestep, accounting for external sources, sinks and GPU rounding errors.
-5. **Build a coupled global climate model.** Connect the ocean, sea ice, atmosphere and land so that each component responds to changes in the others through exchanges of energy, water and momentum.
+Our aim is to build an open-source, GPU-native Earth system model for weather forecasting, subseasonal prediction and long-term climate projections.
+
+1. **Run the global Earth system model on GPUs.** Develop a common computational framework for the atmosphere, ocean, sea ice and land. Our first milestone is a CUDA C++ implementation of MOM6.
+2. **Validate the model against observations and benchmark it against state-of-the-art Earth system models.** Evaluate how well it predicts extreme weather and seasonal rainfall, represents exchanges of heat and water, and reproduces long-term climate variability.
+3. **Make the Earth system model differentiable.** Trace how changes in one component affect predictions across the coupled system. Use those gradients to train neural parameterizations online as the simulation evolves.
+4. **Formally verify the Earth system model.** Use Lean 4 to prove that numerical updates and exchanges between components respect physical conservation laws, accounting for external sources, sinks and rounding errors on GPUs.
+5. **Connect weather and climate through a fully coupled global simulation.** Study how feedbacks among the atmosphere, ocean, sea ice and land shape events from week-long heat waves to decades of climate change.
 
 See [source attribution](NOTICE.md) and the [Apache 2.0 license](LICENSE). Reports with a small input, expected value, compiler version and observed result are welcome.
