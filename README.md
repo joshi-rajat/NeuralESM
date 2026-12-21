@@ -38,9 +38,10 @@ This run gives us a starting point for testing how well the GPU solver conserves
 
 ## Research roadmap
 
-1. Integrate the ocean solver with prescribed atmospheric forcing. Check water, heat and salt budgets and restart consistency.
-2. Compare the GPU solution against the pinned reference and document numerical differences.
-3. Test gradients through the solver before training parameterizations online. Develop formal proofs for explicitly stated numerical properties.
-4. Extend the framework to sea ice and an interactive atmosphere.
+1. **Run the global ocean on GPUs.** Drive the ocean model with prescribed atmospheric forcing. Track water, heat and salt budgets and check that restarting a simulation preserves its trajectory.
+2. **Benchmark against state-of-the-art ocean models.** Start with the original Fortran implementation of MOM6. Use the same initial conditions and atmospheric forcing to compare ocean currents, temperature, salinity and heat transport across simulations.
+3. **Make the ocean model differentiable.** Compute and test gradients through the solver and use them to train neural parameterizations online as the simulation evolves.
+4. **Develop formal proofs for the ocean model.** Use Lean 4 to prove how individual numerical updates combine to conserve water, heat and salt across a full model timestep, accounting for external sources, sinks and GPU rounding errors.
+5. **Build a coupled global climate model.** Connect the ocean, sea ice, atmosphere and land so that each component responds to changes in the others through exchanges of energy, water and momentum.
 
 See [source attribution](NOTICE.md) and the [Apache 2.0 license](LICENSE). Reports with a small input, expected value, compiler version and observed result are welcome.
