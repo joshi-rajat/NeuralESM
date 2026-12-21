@@ -4,7 +4,7 @@
 
 The heat stored in the upper ocean can fuel a hurricane over a few days. Over decades, the ocean takes up heat and redistributes it around the planet. An Earth system model connects these timescales by simulating how the ocean, atmosphere, land and sea ice exchange energy, water and momentum.
 
-As AI becomes more capable, we can use it to improve how models represent processes too small to resolve directly, such as turbulent mixing. But a model can predict surface temperature accurately while moving the wrong amount of heat into deeper water. A small error repeated over millions of steps can distort a climate projection.
+One place AI can help is in estimating the effects of processes that happen on scales too small for a global model to capture directly. Take ocean mixing, for example. A model might get the surface temperature right today and still send too much heat into deeper water. If that keeps happening, it can change how much warming the model projects decades from now.
 
 Our goal is a **GPU-native, differentiable and formally verified Earth system model**. Differentiability would let us measure how changes in any part of the Earth system model affect its predictions and use that information to train neural components as the simulation runs. Formal verification would let us prove specific properties of the computation, such as whether heat lost by one layer reaches its neighbors after accounting for external sources and rounding. Comparing predictions with observations answers a different question. We need both.
 
